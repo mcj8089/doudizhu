@@ -1,0 +1,23 @@
+Dou Dizhu — Game Info (English)
+===============================
+
+Title:
+Dou Dizhu — Classic Chinese Card Duel
+
+Category:
+Card Game (Board / Card · Strategy · Casual · 2D · Single-player vs AI · Browser · Free)
+
+TAGS:
+Casual, Card Game, Board Game, Strategy, 2D, Single-player, AI Opponent, Bidding, Card Duel, Poker Style, Browser Game, HTML5, Free-to-Play, No Download, Desktop and Mobile, Touch Controls, Mouse Controls
+
+Short Description:
+Dou Dizhu is the classic Chinese three-player card duel, rebuilt for the browser with all-new hand-crafted art. Grab the landlord seat and fight two farmers — or team up with a partner against the landlord. Bomb your way to victory, rocket the jokers for the ultimate play, and win round after round. Authentic bidding rhythm, two lively AI opponents, a hint button that finds a valid hand for you, and an emerald felt table with gold-and-jade card backs. No download, no account, just deal and play.
+
+How to Play:
+Each round deals 17 cards to each of the three players, leaving three face-down kitty cards on the table. Before play starts comes the bidding phase: bid 1, 2 or 3 points, or pass, to fight for the landlord seat. Whoever wins the bid takes the three kitty cards, adds them to their hand, and plays first. One landlord faces two farmers, and the farmers win by ganging up together — the first side to empty their hand wins the round.
+
+The card types are the classic nine. You can play singles, pairs, triples, straight chains, paired chains (connected pairs), planes (triples with attached cards), four-with-two, bombs, and the rocket — both jokers together, the strongest play in the game. Every hand you play must beat the previous one in the same type; pass when you can't or won't. Rounds move at a deliberate pace, with the AI taking a beat before each play, so you have time to think your next move.
+
+Two AI opponents hold up their end of the table with traditional playing logic — they'll bid, they'll bomb, and they won't fold just because you threw a rocket. If you get stuck, the hint button scans your hand and offers a valid play you can make right now, so you're never staring at your cards with no way forward. Selected cards lift up a little when you tap them, and bombs and rockets trigger a banner animation so every big play lands with a punch.
+
+The whole thing is wrapped in original art: an emerald felt table, gold-and-jade card backs, fresh character portraits, and a soothing original soundtrack with full sound effects. You can share an invite straight to Facebook, X, Reddit, WhatsApp, Telegram and more. Free in your browser on desktop or mobile — no download, no install, just bid, bomb, and win.

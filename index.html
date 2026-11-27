@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>DOU DI ZHU — Classic Chinese Card Duel · Free Browser Game</title>
+  <meta name="description" content="DOU DI ZHU is the classic Chinese three-player card duel. Grab the landlord seat, team up or go solo, beat bombs with bigger bombs and rocket your way to victory. Free in your browser, no download, no account." />
+  <meta name="keywords" content="dou dizhu, fight the landlord, chinese card game, poker browser game, free online cards, doudizhu, three player card game, no download game, pipygames" />
+  <meta name="theme-color" content="#123524" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="author" content="Pipy Games" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pipygames.com/games/doudizhu/" />
+
+  <!-- ============================ Open Graph ============================ -->
+  <meta property="og:type" content="game" />
+  <meta property="og:site_name" content="Pipy Games" />
+  <meta property="og:url" content="https://pipygames.com/games/doudizhu/" />
+  <meta property="og:title" content="DOU DI ZHU — Classic Chinese Card Duel" />
+  <meta property="og:description" content="Grab the landlord seat, team up or go solo, and bomb your way to victory in the classic Chinese three-player card duel. Free in your browser — no download, no account." />
+  <meta property="og:image" content="https://pipygames.com/games/doudizhu/assets/images/og-cover.jpg" />
+  <meta property="og:image:secure_url" content="https://pipygames.com/games/doudizhu/assets/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Golden playing cards bursting with light above an emerald casino table in the DOU DI ZHU poster art" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+
+  <!-- ============================ Twitter Card ============================ -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@pipygames" />
+  <meta name="twitter:creator" content="@pipygames" />
+  <meta name="twitter:title" content="DOU DI ZHU — Free Browser Card Duel" />
+  <meta name="twitter:description" content="The classic Chinese landlord card game, rebuilt with brand-new art. Grab the seat, play your bombs, rocket to victory. Free in your browser." />
+  <meta name="twitter:image" content="https://pipygames.com/games/doudizhu/assets/images/og-cover.jpg" />
+  <meta name="twitter:image:alt" content="DOU DI ZHU poster: golden cards bursting over an emerald table" />
+
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/app-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./lib/three.module.js"
+    }
+  }
+  </script>
+
+  <!-- Pipy SDK：域名锁 / 埋点 / 广告 / 存档（缺失时游戏内 fallback 降级） -->
+  <script src="src/sdk/sdk.config.js"></script>
+  <script src="src/sdk/gamesdk.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "DOU DI ZHU — Classic Chinese Card Duel",
+    "url": "https://pipygames.com/games/doudizhu/",
+    "image": "https://pipygames.com/games/doudizhu/assets/images/og-cover.jpg",
+    "description": "The classic Chinese three-player card duel with brand-new art. Grab the landlord seat, bomb your way to victory. Free browser game.",
+    "genre": ["Card Game", "Casual"],
+    "gamePlatform": ["Web Browser"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Pipy Games" }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- 开屏加载：品牌 + 旋转发牌动画 + 进度环（禁纯静态进度条） -->
+    <div id="loading-screen">
+      <div class="ls-center">
+        <div class="ls-cards">
+          <span class="ls-card c1"></span>
+          <span class="ls-card c2"></span>
+          <span class="ls-card c3"></span>
+        </div>
+        <div class="ls-logo">
+          <img src="assets/images/logo.png" alt="DOU DI ZHU" />
+        </div>
+        <h1 id="load-title" class="ls-title">DOU DI ZHU</h1>
+        <div class="ls-site">pipygames.com</div>
+        <div class="ls-progress">
+          <svg viewBox="0 0 100 100" width="110" height="110">
+            <circle cx="50" cy="50" r="46" class="load-ring-bg" />
+            <circle id="load-ring-fg" cx="50" cy="50" r="46" class="load-ring-fg" />
+          </svg>
+          <div id="load-pct" class="load-pct">0%</div>
+        </div>
+        <div class="ls-tip" data-i18n="loading">Dealing the deck…</div>
+      </div>
+    </div>
+
+    <!-- 域名锁遮罩 -->
+    <div id="domain-lock">
+      <div class="dl-box"></div>
+    </div>
+
+    <!-- 游戏舞台：固定横屏 5:3，居中 letterbox -->
+    <div id="stage">
+      <canvas id="game-canvas"></canvas>
+      <!-- 按钮条（对应原作 BtnPanel {100,280,600x50}） -->
+      <div id="btn-bar"></div>
+    </div>
+
+    <!-- 轻提示 -->
+    <div id="toast"></div>
+
+    <!-- 结算面板 -->
+    <div id="result-overlay" class="overlay"></div>
+
+    <!-- 分享面板 -->
+    <div id="share-overlay" class="overlay"></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
